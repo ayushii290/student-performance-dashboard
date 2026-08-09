@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">SP</div>
+                <div>
+                    <h2>Student<span>Pro</span></h2>
+                    <p>Performance Dashboard</p>
+                </div>
+            </div>
+
+            <nav>
+                <a href="#" class="nav-link active">
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <a href="#subjects" class="nav-link">
+                    <span>▤</span>
+                    Subjects
+                </a>
+
+                <a href="#analysis" class="nav-link">
+                    <span>◉</span>
+                    Analysis
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="student-mini">
+                    <div class="avatar" id="sidebarAvatar">S</div>
+                    <div>
+                        <strong id="sidebarName">Student</strong>
+                        <small>Performance Profile</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Mobile Navbar -->
+<div class="mobile-navbar">
+    <div class="mobile-brand">
+        <div class="mobile-logo">SP</div>
+        <div>
+            <strong>StudentPro</strong>
+            <span>Performance Dashboard</span>
+        </div>
+    </div>
+
+    <div class="mobile-menu-icon">
+        ☰
+    </div>
+</div>
+
+           <header class="topbar">
+    <div>
+        <h1>Student Performance</h1>
+        <p class="subtitle">
+            Track your academic progress and identify where you can improve.
+        </p>
+    </div>
+</header>
+            <!-- Student Information -->
+            <section class="student-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Student Information</h2>
+                        <p>Keep your academic profile up to date.</p>
+                    </div>
+                </div>
+
+                <div class="student-form">
+                    <div class="input-group">
+                        <label for="studentName">Student Name</label>
+                        <input
+                            type="text"
+                            id="studentName"
+                            placeholder="Enter your name"
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label for="studentRoll">Roll Number</label>
+                        <input
+                            type="text"
+                            id="studentRoll"
+                            placeholder="Enter roll number"
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label for="studentSemester">Semester</label>
+                        <select id="studentSemester">
+                            <option value="">Select semester</option>
+                            <option>1st Semester</option>
+                            <option>2nd Semester</option>
+                            <option>3rd Semester</option>
+                            <option>4th Semester</option>
+                            <option>5th Semester</option>
+                            <option>6th Semester</option>
+                            <option>7th Semester</option>
+                            <option>8th Semester</option>
+                        </select>
+                    </div>
+
+                    <button class="save-profile-btn" onclick="saveStudentProfile()">
+                        Save Profile
+                    </button>
+                </div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Overall Average</span>
+                        <div class="stat-icon purple">%</div>
+                    </div>
+
+                    <h2 id="averageMarks">0%</h2>
+                    <p id="averageStatus">Add subjects to begin</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Attendance</span>
+                        <div class="stat-icon blue">◷</div>
+                    </div>
+
+                    <h2 id="attendancePercentage">0%</h2>
+                    <p id="attendanceStatus">No attendance data</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Best Subject</span>
+                        <div class="stat-icon green">↑</div>
+                    </div>
+
+                    <h2 id="bestSubject">—</h2>
+                    <p id="bestSubjectScore">No data available</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Needs Attention</span>
+                        <div class="stat-icon orange">!</div>
+                    </div>
+
+                    <h2 id="weakSubject">—</h2>
+                    <p id="weakSubjectScore">No data available</p>
+                </div>
+
+            </section>
+
+            <!-- Subject Performance -->
+            <section id="subjects" class="content-grid">
+
+                <div class="panel subjects-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>Subject Performance</h2>
+                            <p>Your performance across all subjects.</p>
+                        </div>
+
+                        <button class="small-btn" onclick="openSubjectModal()">
+                            + Add
+                        </button>
+                    </div>
+
+                    <div id="subjectList" class="subject-list">
+
+                        <div class="empty-state">
+                            <div class="empty-icon">📚</div>
+                            <h3>No subjects added yet</h3>
+                            <p>
+                                Add your subjects to start tracking your performance.
+                            </p>
+                                Add Your First Subject
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Quick Analysis -->
+                <div id="analysis" class="panel analysis-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>Quick Analysis</h2>
+                            <p>What your data tells you.</p>
+                        </div>
+                    </div>
+
+                    <div id="analysisContent">
+
+                        <div class="analysis-empty">
+                            <span>📊</span>
+                            <p>
+                                Add subject data to receive personalized
+                                performance insights.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Recommendations -->
+            <section class="panel recommendations-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Recommendations</h2>
+                        <p>Areas that may require your attention.</p>
+                    </div>
+                </div>
+
+                <div id="recommendations" class="recommendations">
+
+                    <div class="recommendation neutral">
+                        <div class="recommendation-icon">💡</div>
+                        <div>
+                            <strong>Start tracking your performance</strong>
+                            <p>
+                                Add your subjects and marks to get personalized
+                                recommendations.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer>
+                <p>StudentPro • Personal Academic Performance Dashboard</p>
+            </footer>
+
+        </main>
+    </div>
+
+
+    <!-- Add Subject Modal -->
+    <div id="subjectModal" class="modal-overlay">
+
+        <div class="modal">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Add Subject</h2>
+                    <p>Enter your subject performance.</p>
+                </div>
+
+                <button class="close-btn" onclick="closeSubjectModal()">
+                    ×
+                </button>
+            </div>
+
+            <form id="subjectForm">
+
+                <div class="input-group">
+                    <label for="subjectName">Subject Name</label>
+                    <input
+                        type="text"
+                        id="subjectName"
+                        placeholder="e.g. Database Management System"
+                        required
+                    >
+                </div>
+
+                <div class="form-row">
+
+                    <div class="input-group">
+                        <label for="internalMarks">
+                            Internal Marks
+                        </label>
+
+                        <input
+                            type="number"
+                            id="internalMarks"
+                            placeholder="0 - 30"
+                            min="0"
+                            max="30"
+                            required
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label for="externalMarks">
+                            External Marks
+                        </label>
+
+                        <input
+                            type="number"
+                            id="externalMarks"
+                            placeholder="0 - 70"
+                            min="0"
+                            max="70"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="input-group">
+                    <label for="attendance">
+                        Attendance Percentage
+                    </label>
+
+                    <input
+                        type="number"
+                        id="attendance"
+                        placeholder="0 - 100"
+                        min="0"
+                        max="100"
+                        required
+                    >
+                </div>
+
+                <div class="modal-actions">
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        onclick="closeSubjectModal()"
+                    >
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="submit-btn">
+                        Add Subject
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
